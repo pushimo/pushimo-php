@@ -1,6 +1,6 @@
 # Pushimo PHP SDK
 
-The official PHP library for the [Pushimo](https://pushimo.com) API. Send notifications from your
+The official PHP library for the [Pushimo](https://pushimo.com) API. Send push notifications from your
 PHP applications, scripts, cron jobs and servers to your own connected phones.
 
 ```php

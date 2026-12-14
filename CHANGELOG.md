@@ -12,4 +12,3 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Typed results with quota and rate-limit headers, typed exceptions for every API error.
 - Automatic retries for network errors, timeouts, 409, 429 and 5xx, with one `Idempotency-Key` per send.
 - Default cURL transport with keep-alive, no redirects, TLS verification always on; pluggable `Transport` interface.
-- Requires Pushimo API 0.10.0 or later (contract v1.9).

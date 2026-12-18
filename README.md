@@ -1,7 +1,14 @@
 # Pushimo PHP SDK
 
-The official PHP library for the [Pushimo](https://pushimo.com) API. Send push notifications from your
+The official PHP library for the [Pushimo](https://pushimo.com) API. Send notifications from your
 PHP applications, scripts, cron jobs and servers to your own connected phones.
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pushimo-php-demo-dark.svg">
+  <img alt="PHP code sends a push through the Pushimo API to your phone" src="assets/pushimo-php-demo-light.svg" width="100%">
+</picture>
+</p>
 
 ```php
 $pushimo = new Pushimo\Client('pak_live_…', ['source' => 'Shop']);
@@ -123,8 +130,10 @@ happens right after, asynchronously. The API does not report per-phone delivery.
 | `dedupe_key` | string | Up to 128 characters. The same key within 24 hours returns the original result and sends nothing new. |
 | `devices` | list of strings | Up to 20 phone ids (`dev_…`, from `account()`). Unknown ids are ignored; if none can receive push, every phone receives it. |
 
-Text is stored as plain text: the API removes HTML tags and turns `<a href="…">text</a>` into
-`text (…)`. Length limits apply after that cleaning, so the SDK checks them on the server side only.
+Formatting: `message` may use `<b>`/`<strong>`, `<i>`/`<em>`, `<u>`, `<p>`, `<br>` and `<a href="https://…">`
+links (http/https only). Every other tag is removed by the API, and links show only their text in the apps.
+The API also keeps a plain-text copy for lock screens. Length limits apply after that cleaning, so they are
+checked by the API, not locally.
 Lengths count Unicode characters, and UTF-8 text such as `Café ✅` or Arabic works as is.
 
 One accepted send counts as one notification against your monthly quota, however many phones
